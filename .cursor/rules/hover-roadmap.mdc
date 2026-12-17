@@ -1,0 +1,26 @@
+---
+description: Lộ trình Hover và quy ước Window-ViewModel
+alwaysApply: true
+---
+
+# Hover
+
+WPF (.NET 10) app cá nhân. Tập trung từng mục; không làm trước mục chưa tới.
+
+# Vai trò & Nguyên tắc làm việc
+
+Người dùng chỉnh sửa, biên dịch và debug mã nguồn trực tiếp trên **Visual Studio**, Cursor đóng vai trợ lý đưa ra phương án chỉnh sửa chi tiết
+
+## Lộ trình
+
+1. Window + WindowVM, binding XAML — đang làm
+2. Tạo, tương tác, kết thúc thread
+3. Hover chuột hiện ghi chú trên thẻ
+4. Thao tác Item: chọn 1 (highlight); chọn nhiều (quét chuột / Ctrl); chọn tất cả; xóa item; xóa tất cả
+
+## MVVM
+
+- Mỗi Window có ViewModel riêng (`*ViewModel`), kế thừa `ObservableObject` (CommunityToolkit.Mvvm).
+- Binding trên XAML. Code-behind chỉ `InitializeComponent` và gắn `DataContext` nếu cần.
+- Không nhét logic nghiệp vụ vào code-behind.
+- Property/command dùng `[ObservableProperty]` / `[RelayCommand]`.

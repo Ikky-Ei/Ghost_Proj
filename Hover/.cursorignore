@@ -1,0 +1,28 @@
+# Thư mục build và cache mặc định của .NET / C#
+bin/
+obj/
+.vs/
+*.user
+*.suo
+packages/
+node_modules/
+*.cache
+
+# File cấu hình chứa IP máy, cổng COM, thông số kết nối, mật khẩu
+appsettings*.json
+*.config
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# Dữ liệu log vận hành, file hiệu chuẩn (calibration) và công thức (recipe) máy
+logs/
+*.log
+*.csv
+*.xlsx
+*.sqlite
+*.db
+recipes/
+calibration/
