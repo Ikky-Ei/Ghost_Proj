@@ -5,29 +5,37 @@
         Title="MainWorkspace"
         Background="White"
         WindowStyle="SingleBorderWindow"
-        ResizeMode="NoResize"
+        ResizeMode="CanResize"
         WindowState="Maximized">
-    <Window.DataContext>
-        <vm:MainWindowViewModel />
-    </Window.DataContext>
+	<Window.DataContext>
+		<vm:MainWindowViewModel />
+	</Window.DataContext>
 
-    <Grid Background="White" Margin="24">
-        <ListBox Width="320"
-                 HorizontalAlignment="Left"
+	<Grid Background="White" Margin="24">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="20"/>
+			<ColumnDefinition Width="340" MinWidth="260"/>
+		</Grid.ColumnDefinitions>
+
+		<ListBox Grid.Column="0"
                  ItemsSource="{Binding Items}"
                  SelectedItem="{Binding SelectedItem}"
-                 SelectionMode="Extended" SelectionChanged="ListBox_SelectionChanged">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Orientation="Horizontal" Margin="4">
-                        <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding Name}"
-                                   Foreground="Black"
-                                   Margin="8,0,0,0"
-                                   VerticalAlignment="Center" />
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-    </Grid>
+                 SelectionMode="Extended"
+                 BorderBrush="#E0E0E0"
+                 BorderThickness="1"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+		<Border Grid.Column="2"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16"
+                Background="#FAFAFA">
+			<TextBlock Text="Khu vực ôn tập &amp; thao tác chọn Object (sẽ làm tiếp)"
+                       Foreground="#444444"
+                       TextWrapping="Wrap"
+                       FontSize="14"/>
+		</Border>
+	</Grid>
 </Window>
