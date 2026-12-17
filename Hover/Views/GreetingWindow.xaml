@@ -84,22 +84,30 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <StackPanel Grid.Row="1"
-                    Orientation="Horizontal"
-                    Margin="0,16,0,0">
-                    <Button Content="Cập nhật lời chào"
-                    Style="{StaticResource PrimaryButton}"
-                    Command="{Binding ApplyGreetingCommand}"/>
-                    <Button Content="Đặt lại"
-                    Style="{StaticResource GhostButton}"
-                    Margin="10,0,0,0"
-                    Command="{Binding ResetCommand}"/>
-                    <Button Content="Start"
-                    Style="{StaticResource PrimaryButton}"
-                    Margin="10,0,0,0"
-                    Click="StartButton_Click"/>
-                </StackPanel>
-            </Grid>
+				<StackPanel Grid.Row="1"
+							Orientation="Horizontal"
+							Margin="0,16,0,0">
+					<Button Content="Cập nhật lời chào"
+							Style="{StaticResource PrimaryButton}"
+							Command="{Binding ApplyGreetingCommand}"/>
+					<Button Content="Đặt lại"
+							Style="{StaticResource GhostButton}"
+							Margin="10,0,0,0"
+							Command="{Binding ResetCommand}"/>
+					<Button Content="Thêm"
+							Style="{StaticResource PrimaryButton}"
+							Margin="10,0,0,0"
+							Click="AddButton_Click"/>
+					<Button Content="Kiểm tra"
+							Style="{StaticResource GhostButton}"
+							Margin="10,0,0,0"
+							Click="ReviewButton_Click"/>
+					<!--<Button Content="Start"
+							Style="{StaticResource PrimaryButton}"
+							Margin="10,0,0,0"
+							Click="StartButton_Click"/>-->
+				</StackPanel>            
+			</Grid>
         </Border>
         <TextBlock Grid.Row="2"
                    Margin="0,16,0,0"

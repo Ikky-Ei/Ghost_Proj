@@ -4,30 +4,44 @@ namespace Hover.Views;
 
 public partial class GreetingWindow : Window
 {
+    private bool _isOpeningChildView;
 
-    bool _isStartingMainWindow;
     public GreetingWindow()
     {
         InitializeComponent();
         Closed += (_, _) =>
         {
-            if (!_isStartingMainWindow)
+            if (!_isOpeningChildView)
             {
                 Application.Current.Shutdown();
             }
         };
     }
 
-
-
-    private void StartButton_Click(object sender, RoutedEventArgs e)
+    private void OpenViewAndReturnLater(Window childView)
     {
-        _isStartingMainWindow = true;
+        _isOpeningChildView = true;
 
-        var mainWindow = new MainWindow();
-        Application.Current.MainWindow = mainWindow;
-        mainWindow.Show();
+        childView.Closed += (_, _) =>
+        {
+            _isOpeningChildView = false;
+            Application.Current.MainWindow = this;
+            Show();
+            Activate();
+        };
 
-        Close();
+        Application.Current.MainWindow = childView;
+        childView.Show();
+        Hide();
+    }
+
+    private void AddButton_Click(object sender, RoutedEventArgs e)
+    {
+        OpenViewAndReturnLater(new AddKnowledgeWindow());
+    }
+
+    private void ReviewButton_Click(object sender, RoutedEventArgs e)
+    {
+        OpenViewAndReturnLater(new MainWindow());
     }
 }

@@ -1,0 +1,12 @@
+<Window x:Class="Hover.Views.AddKnowledgeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AddKnowledge"
+        Background="White"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize"
+        WindowState="Maximized">
+    <Grid Background="White">
+        <!-- Màn hình thêm kiến thức (Hàn / Nhật) - hiện để trắng để tiếp tục sau -->
+    </Grid>
+</Window>
