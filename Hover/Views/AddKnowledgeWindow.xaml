@@ -70,20 +70,27 @@
 		</Grid>
 
 		<Button Grid.Row="2"
-				Content="Thêm vào Store"
 				Command="{Binding AddItemCommand}"
 				Click="AddButton_Click"
 				HorizontalAlignment="Left"
 				Margin="0,18,0,0"
 				Padding="24,10"
-				FontSize="15"
-				FontWeight="Bold"
 				Cursor="Hand"
 				Background="#FFC4C4CC"
 				BorderBrush="#FF000000"
-				BorderThickness="1.5"
-				Foreground="#FF000000"/>		
-		
+				BorderThickness="1.5">
+			<TextBlock Text="Thêm vào Store"
+					   FontSize="15"
+					   FontWeight="Bold"
+					   Foreground="#FF000000">
+				<TextBlock.Effect>
+					<DropShadowEffect Color="#FFFFFFFF"
+									  BlurRadius="2"
+									  ShadowDepth="0"
+									  Opacity="1"/>
+				</TextBlock.Effect>
+			</TextBlock>
+		</Button>		
 
 		<TextBlock Grid.Row="3"
                    Text="{Binding StatusText}"

@@ -1,24 +1,35 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-
-using Hover.Models;
-
-using System.Collections.ObjectModel;
+using Hover.Services;
 
 namespace Hover.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject
 {
-    public ObservableCollection<SelectableItem> Items { get; } =
-        [
-            new() { Id = 1, Name = "Object 01" },
-        new() { Id = 2, Name = "Object 02" },
-        new() { Id = 3, Name = "Object 03" },
-        new() { Id = 4, Name = "Object 04" },
-        new() { Id = 5, Name = "Object 05" },
-        new() { Id = 6, Name = "Object 06" }
-        ];
+    private readonly KnowledgeStore _store = KnowledgeStore.Shared;
+
+    private readonly Mode1ViewModel _mode1;
+    private readonly Mode2ViewModel _mode2;
+    private readonly Mode3ViewModel _mode3;
 
     [ObservableProperty]
-    private SelectableItem? _selectedItem;
+    private ObservableObject? _currentModeViewModel;
+
+    public MainWindowViewModel()
+    {
+        _mode1 = new Mode1ViewModel(_store);
+        _mode2 = new Mode2ViewModel(_store);
+        _mode3 = new Mode3ViewModel(_store);
+
+        CurrentModeViewModel = _mode1;
+    }
+
+    [RelayCommand]
+    private void SelectMode1() => CurrentModeViewModel = _mode1;
+
+    [RelayCommand]
+    private void SelectMode2() => CurrentModeViewModel = _mode2;
+
+    [RelayCommand]
+    private void SelectMode3() => CurrentModeViewModel = _mode3;
 }

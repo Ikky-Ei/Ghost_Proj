@@ -1,0 +1,167 @@
+<UserControl x:Class="Hover.Views.Modes.Mode1View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+	<UserControl.Resources>
+		<!-- Nút bo góc kiểu RSVP -->
+		<Style x:Key="PillActionButton" TargetType="Button">
+			<Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+			<Setter Property="BorderBrush" Value="#D8D8DC"/>
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="Padding" Value="24,10"/>
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border x:Name="Outer"
+                                Background="#F4F4F5"
+                                CornerRadius="10"
+                                Padding="3">
+							<Border x:Name="Inner"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+								<ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  TextElement.FontWeight="{TemplateBinding FontWeight}"
+                                                  TextElement.FontSize="{TemplateBinding FontSize}"/>
+							</Border>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="Inner" Property="Background" Value="#FAFAFB"/>
+								<Setter TargetName="Inner" Property="BorderBrush" Value="#B8B8C0"/>
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter TargetName="Inner" Property="Background" Value="#ECECEF"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+	</UserControl.Resources>
+
+	<Grid Margin="16" Background="White">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<!-- Vùng lọc ngôn ngữ -->
+			<RowDefinition Height="12"/>
+			<RowDefinition Height="*"/>
+			<!-- 2 vùng thẻ từ / nghĩa -->
+			<RowDefinition Height="12"/>
+			<RowDefinition Height="Auto"/>
+			<!-- Vùng Start / Restart -->
+		</Grid.RowDefinitions>
+
+		<StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+			<Button Content="Japan"
+                    Style="{StaticResource PillActionButton}"
+                    Command="{Binding FilterJapanCommand}"
+                    Margin="0,0,12,0"/>
+			<Button Content="Korean"
+                    Style="{StaticResource PillActionButton}"
+                    Command="{Binding FilterKoreanCommand}"
+                    Margin="0,0,12,0"/>
+			<Button Content="Chinese"
+                    Style="{StaticResource PillActionButton}"
+                    Command="{Binding FilterChineseCommand}"/>
+		</StackPanel>
+
+		<!-- Hàng giữa: 2 vùng thao tác chính (viền đỏ) -->
+		<Grid Grid.Row="2">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="18"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<!-- Vùng đỏ trái: các thẻ từ -->
+			<Border Grid.Column="0"
+                    BorderBrush="#E53935"
+                    BorderThickness="2"
+                    Background="White"
+                    Padding="12">
+				<ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+					<ItemsControl ItemsSource="{Binding Store.Items}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel Orientation="Horizontal"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Border BorderBrush="#E53935"
+                                        BorderThickness="2"
+                                        CornerRadius="10"
+                                        Background="White"
+                                        Padding="16,10"
+                                        Margin="0,0,10,10">
+									<TextBlock Text="{Binding Term}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="#111111"/>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+			</Border>
+
+			<!-- Vùng đỏ phải: các thẻ nghĩa -->
+			<Border Grid.Column="2"
+                    BorderBrush="#E53935"
+                    BorderThickness="2"
+                    Background="White"
+                    Padding="12">
+				<ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+					<ItemsControl ItemsSource="{Binding Store.Items}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel Orientation="Horizontal"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Border BorderBrush="#111111"
+                                        BorderThickness="2"
+                                        CornerRadius="10"
+                                        Background="White"
+                                        Padding="16,10"
+                                        Margin="0,0,10,10">
+									<TextBlock Text="{Binding Meaning}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="#111111"/>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+			</Border>
+		</Grid>
+
+		<!-- Hàng dưới: chỉ hiển thị Start và Restart (chức năng bỏ trống) -->
+		<StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+			<Button Content="Start"
+                    Style="{StaticResource PillActionButton}"
+                    Command="{Binding StartCommand}"
+                    Margin="0,0,14,0"/>
+			<Button Content="Restart"
+                    Style="{StaticResource PillActionButton}"
+                    Command="{Binding RestartCommand}"/>
+		</StackPanel>
+	</Grid>
+</UserControl>
